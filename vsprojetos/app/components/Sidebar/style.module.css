@@ -1,0 +1,11 @@
+
+
+/* styles.css */
+
+.CollapsibleContent[data-state="close"] {
+  animation: slideDown 300ms ease-out;
+}
+
+.CollapsibleContent[data-state="open"] {
+  animation: slideUp 300ms ease-out;
+}

@@ -1,0 +1,174 @@
+/* style.css */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-weight: bolder;
+  color: #383636;
+}
+
+.form-container {
+  margin-bottom: 20px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.user-list {
+  margin-top: 20px;
+}
+
+.form-container h2, .user-list h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input[type="text"], input[type="email"], input[type="password"], select {
+  width: calc(100% - 22px);
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+
+option.gestor {
+  color: #25588f;
+  font-weight: bold;
+}
+
+option.operador {
+  color: #153d1e;
+  font-weight: bold;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 10px; /* Distância entre os botões */
+}
+
+
+button:hover {
+  opacity: 0.9; /* Tom sobre tom ao passar o mouse */
+}
+
+button:last-child {
+  margin-right: 0; /* Remove a margem do último botão */
+}
+
+button.primary {
+  background-color: #2d5580;
+}
+
+button.secondary {
+  background-color: #6c757d;
+}
+
+
+button:hover {
+  opacity: 0.8;
+}
+
+button:active {
+  opacity: 0.6;
+}
+
+button {
+  background-color: #2d5580;
+  color: #fff;
+}
+
+button.delete {
+  background-color: #972727;
+  color: #fff;
+}
+
+button.salvar {
+  background-color: #2f9440;
+  color: #fff;
+}
+
+button.cancel {
+  background-color: #6c757d;
+}
+
+.error {
+  color: #a80e0e;
+  background-color: #fff3cd;
+  border-color: #ffeeba;
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.success {
+  color: #155724;
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.delete-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.delete-modal p {
+  margin-bottom: 10px;
+}
+
+.delete-modal button {
+  margin-right: 10px;
+}
+
+.table-container {
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+tr:hover {
+  background-color: #f1f1f1;
+}

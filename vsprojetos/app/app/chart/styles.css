@@ -1,0 +1,58 @@
+/* Contêiner principal dos gráficos */
+.container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Transição de visibilidade dos gráficos */
+.chart-transition {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.chart-transition-visible {
+  opacity: 1;
+}
+
+/* Título principal dos gráficos */
+.chart-title {
+  font-size: 2rem;
+  color: #333;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Subtítulo dos gráficos */
+.chart-subtitle {
+  font-size: 1.5rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* Contêiner de cada gráfico */
+.chart-container {
+  margin-bottom: 40px;
+}
+
+/* Wrapper de gráficos para garantir o estilo */
+.chart-wrapper {
+  position: relative;
+  height: 400px;
+}
+
+/* Estilo para o gráfico de barras vertical */
+.chart-wrapper {
+  height: 400px; /* Ajuste a altura conforme necessário */
+}
+
+/* Wrapper do gráfico de pizza */
+.pie-chart-wrapper {
+  position: relative;
+  height: 400px;
+}
+
+/* Estilos adicionais para o gráfico de pizza */
+.pie-chart-wrapper canvas {
+  max-height: 400px;
+}

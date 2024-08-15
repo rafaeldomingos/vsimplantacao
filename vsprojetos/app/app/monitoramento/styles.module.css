@@ -1,0 +1,124 @@
+/* Container principal */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* Grid de cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Card básico */
+.card {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Ícone do card */
+.cardIcon {
+  font-size: 2rem;
+  margin-right: 20px;
+}
+
+/* Conteúdo do card */
+.cardContent {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Título do card */
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Status do card */
+.cardStatus {
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Cores dos cards */
+.cardGreen {
+  border-left: 5px solid #4caf50;
+}
+
+.cardRed {
+  border-left: 5px solid #f44336;
+}
+
+.cardYellow {
+  border-left: 5px solid #ffeb3b;
+}
+
+/* Card em hover */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo do modal */
+.modalContent {
+  position: relative;
+  margin: auto;
+  padding: 20px;
+  max-width: 500px;
+  background-color: #fff;
+  border-radius: 8px;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modalTitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.modalText {
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.button {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.button:hover {
+  background-color: #0056b3;
+}
+
+.loading {
+  font-size: 1.25rem;
+  color: #333;
+  margin-top: 20px;
+}
