@@ -65,6 +65,9 @@ O sistema **VS Implantação** é uma plataforma de gerenciamento e implantaçã
 1. Clone o repositório:
    git clone https://gitlab.virtualsistemas.com.br/leandro.santos/vsprojetos.git
 
+dnf install npm;
+npm install pm2
+
 $ cd dir_projeto/   
 
 npm install;
