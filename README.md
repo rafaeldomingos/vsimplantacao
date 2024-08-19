@@ -1,0 +1,77 @@
+# VS Implantação
+
+## Visão Geral
+
+O sistema *VS Implantação* é uma plataforma de gerenciamento e implantação de projetos que integra funcionalidades de provisionamento, monitoramento de rede, gerenciamento de formulários dinâmicos e interface de usuário responsiva e moderna. Ele é desenvolvido utilizando as tecnologias *React*, *Next.js*, *Node.js*, *Redis*, *PostgresDB* e é voltado para a automatização de processos de implantação em ambientes *VmWare* e *Ansible*.
+
+## Funcionalidades Principais
+
+- **Provisionamento de Vsphone e Servidores VmWare**:
+  - Páginas dedicadas para provisionamento de Vsphone e Servidores VmWare.
+  - Seções separadas para configuração, gerenciamento e confirmação de provisionamento.
+  - Opções para cancelar ou voltar à tela inicial de deploy.
+
+- **Monitoramento de Rede**:
+  - Monitoramento da qualidade da conexão de rede (online, offline, lenta).
+  - Ícone de semáforo localizado no rodapé do sidebar, utilizando a biblioteca `@heroicons/react/outline`.
+
+- **Formulários Dinâmicos**:
+  - Sistema de formulários responsivo e autoajustável com base nas seleções dos usuários.
+  - Capacidade de armazenar dados localmente e enviar todos os formulários preenchidos em uma única solicitação JSON.
+  - Exibição de campos dinâmicos para produtos selecionados como *VSPHONE*, *VSOMNIA*, *GESTAO* e *VERSATIL*.
+  - Possibilidade de adicionar novos passos no formulário e salvá-los individualmente.
+
+- *Interface de Usuário responsiva*:
+  - Design moderno, alinhado com as melhores práticas de plataformas e startups atuais.
+  - Tabela e formulários responsivos, ajustáveis a diferentes tamanhos de tela.
+  - Opção de visualização em modo card (pipeline de projetos) ou tabela.
+  - Estilo sóbrio, executivo, com efeitos visuais aprimorados.
+
+- *Gerenciamento de Sessão e Perfil de Usuário*:
+  - Opção de upload de foto de perfil do usuário.
+  - Reset de variáveis do `localStorage` ao sair do sistema.
+  - Redirecionamento e mensagens de confirmação após ações críticas, como o cadastro de um projeto.
+
+## Tecnologias Utilizadas
+
+- *React*: Framework JavaScript para a construção da interface de usuário.
+- *Next.js*: Framework React com renderização do lado do servidor e suporte a APIs.
+- *Node.js*: Ambiente de execução JavaScript para o backend.
+- *CSS Modules*: Utilizado para estilização de componentes, garantindo escopo local de estilos.
+- *Heroicons*: Biblioteca de ícones utilizada para o monitoramento de rede.
+
+
+
+## Estrutura do Projeto
+
+- */components*: Contém os componentes React reutilizáveis do sistema.
+- */app*: Contém as páginas do sistema desenvolvidas com Next.js.
+- */styles*: Contém os arquivos CSS Modules para estilização dos componentes.
+- */restapi*: Rotas de API utilizadas para o backend do sistema.
+
+## Instalação e Configuração
+
+# Pré-requisitos
+
+- *Node.js* (v14 ou superior)
+- *Next.js* (v14.2.5 ou superior)
+- *Npm*
+- *Postgres Server* (v13.14 ou superior)
+- *Redis* (v6.2.7 ou superior)
+
+# Passos de Instalação
+
+1. Clone o repositório:
+   git clone https://gitlab.virtualsistemas.com.br/leandro.santos/vsprojetos.git
+
+$ cd dir_projeto/   
+
+npm install
+npm run build
+
+$ cd dir_projeto/restapi
+
+npm install
+npm run build
+
+pm2 start all
