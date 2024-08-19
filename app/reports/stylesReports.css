@@ -1,0 +1,195 @@
+/* Container geral */
+.reports-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Formulário de busca */
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-form input,
+.search-form select,
+.search-form button {
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 0.375rem;
+    margin-right: 0.5rem;
+}
+
+.search-form input[type="date"] {
+    padding: 0.5rem;
+}
+
+/* Estilos dos botões */
+.search-form button {
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.search-form button.bg-blue-500 {
+    background-color: #79a8f3;
+}
+
+.search-form button.bg-blue-500:hover {
+    background-color: #5283ec;
+}
+
+.search-form button.bg-red-500 {
+    background-color: #ef4444;
+}
+
+.search-form button.bg-red-500:hover {
+    background-color: #dc2626;
+}
+
+.search-form button.bg-green-500 {
+    background-color: #57c9a3;
+}
+
+.search-form button.bg-green-500:hover {
+    background-color: #059669;
+}
+
+.search-form button.bg-yellow-500 {
+    background-color: #f59e0b;
+}
+
+.search-form button.bg-yellow-500:hover {
+    background-color: #eab308;
+}
+
+/* Estilos da tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+    color: #333;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Estilo da paginação */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.pagination button {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 0.375rem;
+    background-color: #f1f5f9;
+    color: #333;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.pagination button:hover {
+    background-color: #e2e8f0;
+}
+
+.pagination button:disabled {
+    cursor: not-allowed;
+    background-color: #e2e8f0;
+    color: #a0aec0;
+}
+
+/* Estilos adicionais para melhor responsividade */
+@media (max-width: 768px) {
+    .search-form {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-form input,
+    .search-form select,
+    .search-form button {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .pagination {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Adicionando estilo para o botão de limpar filtros */
+.clear-filters-button {
+    background-color: #e5e7eb;
+    color: #333;
+    border: 1px solid #d1d5db;
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.clear-filters-button:hover {
+    background-color: #c5c7ca;
+}
+
+/* Destacando as células das colunas "Produto" e "Situação" */
+td.product {
+    background-color: #f5e1a5;
+    /* Cor de destaque */
+    color: #111111;
+    /* Cor do texto */
+    font-weight: bold;
+}
+
+td.status {
+    background-color: #c6c8ca;
+    /* Cor de destaque */
+    color: #0c0c0c;
+    /* Cor do texto */
+    font-weight: bold;
+}
+
+/* Adicionando um fundo claro para a linha da tabela ao passar o mouse */
+tbody tr:hover {
+    background-color: #848688;
+}
+
+/* styles.css */
+input[type="text"],
+input[type="date"],
+select {
+    height: 30px;
+    /* Ajuste a altura conforme necessário */
+    font-size: 0.875rem;
+    /* Tamanho da fonte menor (equivalente a text-sm em Tailwind) */
+    padding: 0.25rem;
+    /* Ajuste o padding conforme necessário */
+}
+
+button {
+    font-size: 0.875rem;
+    /* Tamanho da fonte menor (equivalente a text-sm em Tailwind) */
+}

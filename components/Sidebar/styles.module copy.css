@@ -1,0 +1,53 @@
+
+
+/* styles.module.css */
+
+.CollapsibleContent[data-state="close"] {
+  animation: slideDown 300ms ease-out;
+}
+
+.CollapsibleContent[data-state="open"] {
+  animation: slideUp 300ms ease-out;
+}
+/* Adiciona um fundo e borda nos itens do menu */
+ul > li {
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Estilo para o item do menu ativo */
+li a.active, li a:hover {
+  background-color: #007bff;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Adiciona um efeito de foco aos itens do menu */
+li a:focus {
+  outline: 2px solid #aec8e4;
+  outline-offset: 2px;
+}
+
+/* Estilo para ícones */
+svg {
+  margin-right: 5px; /* Espaçamento entre ícone e texto */
+  transition: color 0.2s ease;
+}
+
+li a:hover svg {
+  color: rgb(219, 54, 54);
+}
+
+/* Adiciona um fundo ao menu */
+.btnDownload {
+  background-color: #6bcf70;
+}
+
+/* Adiciona um fundo ao menu */
+.bg-gray-100 {
+  background-color: #f9f9f9;
+}
+
+.bg-gray-800 {
+  background-color: #2d2d2d;
+}

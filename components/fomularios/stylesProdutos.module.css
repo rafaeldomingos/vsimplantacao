@@ -1,0 +1,96 @@
+/* stylesProdutos.module.css */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  color: #2d5580;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  color: #2b2929;
+}
+
+.formControl {
+  width: 120%;
+  padding: 12px;
+  border: 1px solid #889bc4;
+  border-radius: 4px;
+  font-size: 1rem;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.formControl:focus {
+  border-color: #2d5580;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(45, 85, 128, 0.25);
+}
+
+select.formControl {
+  background-color: #fff;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.btnContainer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.cardBody {
+  cursor: pointer;
+  text-align: center;
+  width: 700px;
+  background-color: #6ea7fc;
+  color: #070707;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.btnPrimary {
+  background-color: #2d5580;
+  color: #fff;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+
+.btnPrimary:hover {
+  background-color: #1a3c5c;
+}
+
+.btnPrimary:disabled {
+  background-color: #9ea3a9;
+  cursor: not-allowed;
+  margin-top: 10px;
+}
+
+.p {
+  color: #d9534f;
+  text-align: center;
+  font-size: 1rem;
+  margin-top: 20px;
+}

@@ -1,0 +1,245 @@
+.container {
+  padding: 20px;
+}
+
+.loading {
+  font-size: 24px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.btnContainer {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btnDownload {
+  color: #26734D;  /* Verde Escuro */
+}
+
+.btnMode {
+  background-color: #2D5580; /* Azul Escuro */
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+.btnMode:hover {
+  background-color: #1e3a5b; /* Azul Escuro mais intenso */
+}
+
+.btnFilter {
+  background-color: #6C757D;  /* Cinza Médio */
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  margin-right: 1px;
+}
+
+.btnFilter:hover {
+  background-color: #5A6268; /* Cinza Médio mais escuro */
+}
+
+.btnActive {
+  background-color: #26734D;  /* Verde Escuro */
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnInactive {
+  background-color: #C2C2C2;  /* Cinza Médio para Inativo */
+  color: white;
+  border: none;
+  padding: 4px 6px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnActive:hover {
+  background-color: #1b523a; /* Verde Escuro mais intenso */
+}
+
+.btnInactive:hover {
+  background-color: #5A6268; /* Cinza Médio mais escuro */
+}
+
+.cardProduto {
+  font-weight: bold;
+}
+
+.cardCliente {
+  color: #383838; /* Cinza Escuro */
+}
+
+.table th, .table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #0A0A0A; /* Preto Suave */
+}
+
+.table th {
+  background-color: #F7F7F7; /* Cinza Claro */
+  color: #383838; /* Cinza Escuro */
+}
+
+.table tr:nth-child(even) {
+  background-color: #F9F9F9; /* Fundo alternado */
+}
+
+.table td {
+  color: #383737; /* Cinza Escuro para o texto das colunas */
+  font-weight: bold;
+}
+
+.cardContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  background-color: #F8F9FA;
+  border: 1px solid #DEE2E6;
+  border-radius: 5px;
+  padding: 15px;
+  width: 200px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.situacaoNovo {
+  border-left: 5px solid #2D5580; /* Azul Escuro */
+}
+
+.situacaoPendenciaCliente {
+  border-left: 5px solid #FFC107; /* Amarelo */
+}
+
+.situacaoEmAndamento {
+  border-left: 5px solid #26734D; /* Verde Escuro */
+}
+
+.situacaoPausado {
+  border-left: 5px solid #6C757D; /* Cinza Médio */
+}
+
+.situacaoPendenciaComercial {
+  border-left: 5px solid #FD7E14; /* Laranja */
+}
+
+.situacaoCancelado {
+  border-left: 5px solid #615B5C; /* Cinza Escuro */
+}
+
+.situacaoLevantamento {
+  border-left: 5px solid #E83E8C; /* Rosa Escuro */
+}
+
+.situacaoGeracaoTap {
+  border-left: 5px solid #6610F2; /* Roxo */
+}
+
+.situacaoGeracaoTep {
+  border-left: 5px solid #20C997; /* Verde Claro */
+}
+
+.situacaoCardAtrasado {
+  border-left: 5px solid #C70707; /* Vermelho Escuro */
+}
+
+.situacaoAtrasado {
+  border-left: 5px solid #F44336; /* Vermelho Alerta */
+  animation: blink 1.3s infinite;
+}
+
+.situacaoAtrasado:hover {
+  animation: none;
+}
+
+.situacaoQaCs {
+  border-left: 5px solid #6F42C1; /* Roxo Escuro */
+}
+
+.situacaoFinalizado {
+  border-left: 5px solid #709679; /* Verde Suave */
+}
+
+.situacaoTreinamento {
+  border-left: 5px solid #5B9BD5; /* Azul Claro */
+}
+
+.modal {
+  padding: 20px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.btnConfirm {
+  background-color: #26734D;  /* Verde Escuro */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btnCancel {
+  background-color: #C70707;  /* Vermelho Escuro */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.darkText {
+  color: #383838; /* Classe para Cinza Escuro */
+}
+
+.situacao {
+  font-weight: bold;
+}
+
+.situacao.verde {
+  color: #26734D; /* Verde Escuro */
+}
+
+.situacao.vermelho {
+  color: #C70707; /* Vermelho Escuro */
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  30% { opacity: 0; }
+}

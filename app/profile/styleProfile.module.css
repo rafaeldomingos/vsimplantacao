@@ -1,0 +1,178 @@
+/* Estilos de Texto */
+.campoEmail{
+  color: #07060a; 
+  font-weight: bold;
+}
+.campoUsuario{
+  color: #130641; 
+  font-weight: bold;
+}
+.campoTipo {
+  color: #646262; 
+  font-weight: bold;
+}
+
+/* Ícones de Editar e Excluir */
+.iconEdit,
+.iconDel {
+  cursor: pointer;
+  font-size: 1.5em;
+  vertical-align: middle;
+  margin: 0 8px;
+  display: inline-block;
+}
+
+.iconDel {
+  color: #d62b2b;
+}
+
+.iconEdit {
+  color: #5ab55e;
+}
+
+.iconDel:hover {
+  color: #fa6969;
+}
+
+.iconEdit:hover {
+  color: #81d681;
+}
+
+/* Container Principal */
+.container {
+  padding: 15px;
+}
+
+/* Lista de Usuários */
+.userList {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Botões Principais */
+.buttonPrimary {
+  background-color: #082e5a;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.buttonSecondary {
+  background-color: #f4f4f4;
+  color: #2f2f2f;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Botões Específicos */
+.buttonEdit {
+  background-color: #5ab55e;
+  color: #ffffff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.buttonDelete {
+  background-color: #d62b2b;
+  color: #ffffff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Labels */
+.label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #2f2f2f;
+}
+
+/* Inputs e Selects */
+.input,
+.select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+/* Checkboxes */
+.checkboxWrapper {
+  margin-bottom: 15px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+}
+
+/* Modais */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalContent {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Mensagens de Sucesso e Erro */
+.successMessage {
+  color: #5ab55e;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.errorMessage {
+  color: #d62b2b;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+/* Tabela */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.table th,
+.table td {
+  border: 1px solid #ccc;
+  padding: 12px;
+  text-align: left;
+}
+
+.table th {
+  background-color: #c7c7c7;
+  font-weight: bold;
+}
+
+.table tr:hover {
+  background-color: #dbd2d2;
+}

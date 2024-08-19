@@ -1,0 +1,57 @@
+/* Animações para conteúdo colapsável */
+.CollapsibleContent[data-state="close"] {
+  animation: slideDown 300ms ease-out;
+}
+
+.CollapsibleContent[data-state="open"] {
+  animation: slideUp 300ms ease-out;
+}
+
+/* Adiciona um fundo e borda nos itens do menu */
+.menu-list > .menu-item {
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Estilo para o item do menu ativo */
+.menu-item a.active,
+.menu-item a:hover {
+  background-color: #007bff; /* Cor de fundo para o item ativo ou em hover */
+  color: white; /* Cor do texto para o item ativo ou em hover */
+  transform: scale(1.05); /* Efeito de zoom */
+}
+
+/* Adiciona um efeito de foco aos itens do menu */
+.menu-item a:focus {
+  outline: 2px solid #aec8e4; /* Cor do contorno ao focar */
+  outline-offset: 2px; /* Distância do contorno em relação ao item */
+}
+
+/* Estilo para ícones */
+.menu-item svg {
+  margin-right: 5px; /* Espaçamento entre ícone e texto */
+  transition: color 0.2s ease; /* Transição suave para a cor do ícone */
+}
+
+.menu-item a:hover svg {
+  color: rgb(219, 54, 54); /* Cor do ícone ao passar o mouse */
+}
+
+/* Adiciona um fundo ao menu */
+.bg-gray-100 {
+  background-color: #f9f9f9; /* Cor de fundo clara */
+}
+
+.bg-gray-800 {
+  background-color: #2d2d2d; /* Cor de fundo escura */
+}
+
+/* Estilo específico para os itens do menu */
+.menu-item {
+  transition: transform 0.3s ease; /* Transição suave para o efeito de zoom */
+}
+
+.menu-item:hover {
+  color: #9196db;
+  transform: scale(1.10); /* Efeito de zoom ao passar o mouse */
+}

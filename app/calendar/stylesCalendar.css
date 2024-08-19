@@ -1,0 +1,119 @@
+/* Garante que o formulário ocupe 100% da largura em telas menores */
+.formContainer {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+/* Margem inferior ajustada para garantir espaçamento adequado */
+.formGroup {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Alinha o label com o ícone e ajusta o tamanho da fonte */
+.formGroup label {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+/* Adiciona margem ao ícone do label */
+.formGroup label .icon {
+  margin-right: 10px;
+  color: #007bff;
+}
+
+/* Ajusta a largura dos campos para ocupar 100% do contêiner */
+.formControl {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/* Altera a borda do campo quando em foco */
+.formControl:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Garante que o DatePicker ocupe 100% da largura do contêiner */
+.datepicker-wrapper {
+  position: relative;
+}
+
+/* Estilo para o botão primário */
+.btnPrimary {
+  padding: 12px 20px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centraliza o conteúdo do botão */
+}
+
+/* Altera a cor do botão ao passar o mouse */
+.btnPrimary:hover {
+  background-color: #0056b3;
+}
+
+/* Adiciona margem ao ícone dentro do botão */
+.btnPrimary .icon {
+  margin-right: 8px;
+}
+
+/* Configura a fonte do Font Awesome */
+.icon {
+  font-family: 'Font Awesome 5 Free';
+  font-weight: 900;
+}
+
+/* Ajusta o layout para dispositivos móveis */
+@media (max-width: 600px) {
+  .formGroup {
+    margin-bottom: 15px;
+  }
+
+  .formControl, .btnPrimary {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .btnPrimary {
+    width: 100%;
+    padding: 10px;
+  }
+}
+
+/* Estilo para alinhar campos de data lado a lado */
+.dateRangeGroup {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dateRangeGroup .formGroup {
+  flex: 1;
+  margin-right: 10px;
+}
+
+.dateRangeGroup .formGroup:last-child {
+  margin-right: 0;
+}
