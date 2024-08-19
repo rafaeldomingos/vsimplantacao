@@ -22,13 +22,13 @@ O sistema **VS Implantação** é uma plataforma de gerenciamento e implantaçã
   - Possibilidade de adicionar novos passos no formulário e salvá-los individualmente.
   - Possibilidade de adicionar tarefas com integração de sistemas utilizados pelo Vsgroup.
 
-- *Interface de Usuário responsiva*:
+- **Interface de Usuário responsiva**:
   - Design alinhado com as melhores práticas de plataformas atuais.
   - Tabela e formulários responsivos, ajustáveis a diferentes tamanhos de tela.
   - Opção de visualização em modo card (pipeline de projetos) ou tabela.
   - Estilo sóbrio, com efeitos visuais padrão.
 
-- *Gerenciamento de Sessão e Perfil de Usuário*:
+- **Gerenciamento de Sessão e Perfil de Usuário**:
   - Autenticação e armazenamento de sessão de usuario no redis e variaveis locais.
   - Reset de variáveis do `localStorage` ao sair do sistema.
   - Redirecionamento e mensagens de confirmação após ações críticas, como o cadastro de um projeto.
