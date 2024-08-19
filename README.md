@@ -48,7 +48,7 @@ O sistema **VS Implantação** é uma plataforma de gerenciamento e implantaçã
 - **/components**: Contém os componentes React reutilizáveis do sistema.
 - **/app**: Contém as páginas do sistema desenvolvidas com Next.js.
 - **/styles**: Contém os arquivos CSS Modules para estilização dos componentes.
-- **/restapi**: Rotas de API utilizadas para o backend do sistema.
+- **/restapi**: Rotas de API utilizadas para o backend do sistema em Express.js e documentação automatica com Swagger (autogen).
 
 ## Instalação e Configuração
 
