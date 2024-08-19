@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-O sistema **VS Implantação** é uma plataforma de gerenciamento e implantação de projetos que integra funcionalidades de provisionamento, monitoramento de rede, gerenciamento de formulários dinâmicos e interface de usuário responsiva. Ele é desenvolvido utilizando tecnologias **React**, **Next.js**, **Node.js**, **Redis**, **PostgresDB**. É voltado para a automatização de processos de implantação em ambientes **VmWare** e **Ansible**.
+O sistema **VS Implantação** é uma plataforma de gerenciamento e implantação de projetos que integra funcionalidades de provisionamento, monitoramento de rede, gerenciamento de formulários dinâmicos e interface de usuário responsiva. Ele é desenvolvido utilizando tecnologias **React**, **Next.js**, **Node.js**, **Redis**, **PostgresDB**. É voltado para implantação de produtos Vsgroup, automação de processos provisionamento em ambientes **VmWare** (beta) e **Ansible** (beta).
 
 ## Funcionalidades Principais
 
