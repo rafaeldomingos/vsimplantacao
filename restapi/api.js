@@ -100,7 +100,7 @@ function verifyStaticToken(req, res, next) {
 
 // Função para salvar dados no Redis
 function saveToRedis(key, value) {
-  redisClient.set(key, JSON.stringify(value), 'EX', 86400); // Expiração de 24 horas
+  redisClient.set(key, JSON.stringify(value), 'EX', 43200); // Expiração de 12 horas
 }
 function getFromRedis(key, timeout = 10000) {  // Aumentar o timeout para 10 segundos
   return new Promise((resolve, reject) => {
@@ -134,7 +134,7 @@ const request = require('request');
 const generatePDF = (data) => {
   const doc = new PDFDocument();
 
-  // URL do logo e URL de destino para o hyperlink
+  // URL do logo externo e URL do Vsgroup de destino para o hyperlink
   const logoUrl = 'http://vsgroup.com.br/wp-content/uploads/2023/09/logo-vsgroup-oficial-02-1-3.png';
   const redirectUrl = 'https://vsgroup.com.br'; // URL para redirecionar ao clicar no logo
 
@@ -1265,9 +1265,8 @@ app.get('/api/firewall', (req, res) => {
 });
 
 // Função para formatar as regras de firewall (exemplo básico)
-const formatFirewallRules = (data) => {
-  // Divide as linhas do script e aplica formatação simples
-  const lines = data.split('\n');
+  const formatFirewallRules = (data) => {
+  const lines = data.split('\n'); // Divide as linhas do script e aplica formatação simples
   return lines.map(line => line.trim()).filter(line => line.length > 0);
 };
 
