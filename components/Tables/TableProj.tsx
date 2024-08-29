@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from 'next/navigation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSyncAlt, faCogs, faTrash, faDownload, faThLarge, faList, faUser, faClipboardList, faCalendarDay, faCalendarTimes } from '@fortawesome/free-solid-svg-icons';
+import { faSyncAlt, faCogs, faListCheck, faCheck, faTrash, faDownload, faThLarge, faList, faUser, faClipboardList, faCalendarDay, faCalendarTimes } from '@fortawesome/free-solid-svg-icons';
 
 import Modal from "react-modal";
 import styles from './TableProj.module.css';
@@ -33,7 +33,7 @@ const TableProj = () => {
     cliente: true,
     situacao: true,
     atividade: false,
-    acoes: false,
+    acoes: true,
     data_cadastro: true,
     data_fim: false
   });
@@ -134,7 +134,7 @@ const TableProj = () => {
       case 11: return styles.situacaoQaCs;
       case 12: return styles.situacaoFinalizado;
       case 13: return styles.situacaoTreinamento;
-      default: return styles.bgSecondary; 
+      default: return styles.bgSecondary;
     }
   };
 
@@ -163,6 +163,31 @@ const TableProj = () => {
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const year = date.getFullYear();
     return `${day}/${month}/${year}`;
+  };
+
+  const handleDownloadAtividades = async (cnpj: string) => {
+    try {
+      const response = await fetch(`https://vsimplantacao.virtualsistemas.com.br/api/atividades/export/?cnpj=${cnpj}`, {
+        headers: {
+          "x-access-token": "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ",
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`Erro ao gerar atividades: ${response.statusText}`);
+      }
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `atividades-${cnpj}.xlsx`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (error) {
+      console.error("Erro ao baixar atividades:", error);
+    }
   };
 
   const handleDownload = async (cnpj: string) => {
@@ -199,56 +224,56 @@ const TableProj = () => {
       <h1></h1>
 
       <div className={styles.btnContainer}>
-  <button
-    className={styles.btnMode}
-    onClick={() => setIsCardMode((prev) => !prev)}
-  >
-    <FontAwesomeIcon icon={isCardMode ? faList : faThLarge} /> {/* Ícone do modo card/lista */}
-  </button>
+        <button
+          className={styles.btnMode}
+          onClick={() => setIsCardMode((prev) => !prev)}
+        >
+          <FontAwesomeIcon icon={isCardMode ? faList : faThLarge} /> {/* Ícone do modo card/lista */}
+        </button>
 
-  <button
-    className={`${styles.btnFilter} ${showColumns.cliente ? styles.btnActive : styles.btnInactive}`}
-    onClick={() => setShowColumns((prev) => ({ ...prev, cliente: !prev.cliente }))}
-  >
-    <FontAwesomeIcon icon={faUser } /> &nbsp; Cliente
-  </button>
-  <button
-    className={`${styles.btnFilter} ${showColumns.produto ? styles.btnActive : styles.btnInactive}`}
-    onClick={() => setShowColumns((prev) => ({ ...prev, produto: !prev.produto }))}
-  >
-    <FontAwesomeIcon icon={faClipboardList} /> &nbsp; Produto
-  </button>
-  <button
-    className={`${styles.btnFilter} ${showColumns.situacao ? styles.btnActive : styles.btnInactive}`}
-    onClick={() => setShowColumns((prev) => ({ ...prev, situacao: !prev.situacao }))}
-  >
-    <FontAwesomeIcon icon={faList} /> &nbsp; Situação
-  </button>
-  <button
-    className={`${styles.btnFilter} ${showColumns.atividade ? styles.btnActive : styles.btnInactive}`}
-    onClick={() => setShowColumns((prev) => ({ ...prev, atividade: !prev.atividade }))}
-  >
-    <FontAwesomeIcon icon={faSyncAlt} /> &nbsp; Atualização
-  </button>
-  <button
-    className={`${styles.btnFilter} ${showColumns.acoes ? styles.btnActive : styles.btnInactive}`}
-    onClick={() => setShowColumns((prev) => ({ ...prev, acoes: !prev.acoes }))}
-  >
-    <FontAwesomeIcon icon={faCogs} /> &nbsp; Ações
-  </button>
-  <button
-    className={`${styles.btnFilter} ${showColumns.data_cadastro ? styles.btnActive : styles.btnInactive}`}
-    onClick={() => setShowColumns((prev) => ({ ...prev, data_cadastro: !prev.data_cadastro }))}
-  >
-    <FontAwesomeIcon icon={faCalendarDay} /> &nbsp; Data de Cadastro
-  </button>
-  <button
-    className={`${styles.btnFilter} ${showColumns.data_fim ? styles.btnActive : styles.btnInactive}`}
-    onClick={() => setShowColumns((prev) => ({ ...prev, data_fim: !prev.data_fim }))}
-  >
-    <FontAwesomeIcon icon={faCalendarTimes} /> &nbsp; Data de Fim
-  </button>
-</div>
+        <button
+          className={`${styles.btnFilter} ${showColumns.cliente ? styles.btnActive : styles.btnInactive}`}
+          onClick={() => setShowColumns((prev) => ({ ...prev, cliente: !prev.cliente }))}
+        >
+          <FontAwesomeIcon icon={faUser} /> &nbsp; Cliente
+        </button>
+        <button
+          className={`${styles.btnFilter} ${showColumns.produto ? styles.btnActive : styles.btnInactive}`}
+          onClick={() => setShowColumns((prev) => ({ ...prev, produto: !prev.produto }))}
+        >
+          <FontAwesomeIcon icon={faClipboardList} /> &nbsp; Produto
+        </button>
+        <button
+          className={`${styles.btnFilter} ${showColumns.situacao ? styles.btnActive : styles.btnInactive}`}
+          onClick={() => setShowColumns((prev) => ({ ...prev, situacao: !prev.situacao }))}
+        >
+          <FontAwesomeIcon icon={faList} /> &nbsp; Situação
+        </button>
+        <button
+          className={`${styles.btnFilter} ${showColumns.atividade ? styles.btnActive : styles.btnInactive}`}
+          onClick={() => setShowColumns((prev) => ({ ...prev, atividade: !prev.atividade }))}
+        >
+          <FontAwesomeIcon icon={faSyncAlt} /> &nbsp; Atualização
+        </button>
+        <button
+          className={`${styles.btnFilter} ${showColumns.acoes ? styles.btnActive : styles.btnInactive}`}
+          onClick={() => setShowColumns((prev) => ({ ...prev, acoes: !prev.acoes }))}
+        >
+          <FontAwesomeIcon icon={faCogs} /> &nbsp; Ações/Dados
+        </button>
+        <button
+          className={`${styles.btnFilter} ${showColumns.data_cadastro ? styles.btnActive : styles.btnInactive}`}
+          onClick={() => setShowColumns((prev) => ({ ...prev, data_cadastro: !prev.data_cadastro }))}
+        >
+          <FontAwesomeIcon icon={faCalendarDay} /> &nbsp; Data de Cadastro
+        </button>
+        <button
+          className={`${styles.btnFilter} ${showColumns.data_fim ? styles.btnActive : styles.btnInactive}`}
+          onClick={() => setShowColumns((prev) => ({ ...prev, data_fim: !prev.data_fim }))}
+        >
+          <FontAwesomeIcon icon={faCalendarTimes} /> &nbsp; Data de Fim
+        </button>
+      </div>
 
 
       {isCardMode ? (
@@ -256,30 +281,30 @@ const TableProj = () => {
           {packageData.map((pkg) => (
             <div key={pkg.cnpj} className={`${styles.card} ${getStatusColorClass(pkg.situacao)}`}>
               {showColumns.cliente && (
-  <p>
-    <FontAwesomeIcon icon={faUser} /> Cliente: <span style={{ color: 'darkblue' }}>{pkg.cliente}</span>
-  </p>
-)}
-{showColumns.produto && (
-  <p>
-    <FontAwesomeIcon icon={faClipboardList} /> Produto: <strong>{pkg.projeto}</strong>
-  </p>
-)}
-{showColumns.situacao && (
-  <p>
-    <FontAwesomeIcon icon={faList} /> Situação: {getStatusText(pkg.situacao)}
-  </p>
-)}
-{showColumns.data_cadastro && (
-  <p>
-    <FontAwesomeIcon icon={faCalendarDay} /> Data Cadastro: {formatDate(pkg.data_cadastro)}
-  </p>
-)}
-{showColumns.data_fim && (
-  <p>
-    <FontAwesomeIcon icon={faCalendarTimes} /> Data Fim: {formatDate(pkg.data_fim)}
-  </p>
-)}
+                <p>
+                  <FontAwesomeIcon icon={faUser} /> Cliente: <span style={{ color: 'darkblue' }}>{pkg.cliente}</span>
+                </p>
+              )}
+              {showColumns.produto && (
+                <p>
+                  <FontAwesomeIcon icon={faClipboardList} /> Produto: <strong>{pkg.projeto}</strong>
+                </p>
+              )}
+              {showColumns.situacao && (
+                <p>
+                  <FontAwesomeIcon icon={faList} /> Situação: {getStatusText(pkg.situacao)}
+                </p>
+              )}
+              {showColumns.data_cadastro && (
+                <p>
+                  <FontAwesomeIcon icon={faCalendarDay} /> Data Cadastro: {formatDate(pkg.data_cadastro)}
+                </p>
+              )}
+              {showColumns.data_fim && (
+                <p>
+                  <FontAwesomeIcon icon={faCalendarTimes} /> Data Fim: {formatDate(pkg.data_fim)}
+                </p>
+              )}
 
               <div className={styles.cardActions}>
                 {showColumns.acoes && (
@@ -288,51 +313,69 @@ const TableProj = () => {
                       className={styles.btnDownload}
                       onClick={() => handleDownload(pkg.cnpj)}
                     >
-                      <FontAwesomeIcon icon={faDownload} />
+                      <FontAwesomeIcon icon={faDownload} /> Checklist
+                    </button>
+                    <button
+                      className={styles.btnDownloadAtividades}
+                      onClick={() => handleDownloadAtividades(pkg.cnpj)}
+                    >
+                      <FontAwesomeIcon icon={faDownload} /> Atividades
                     </button>
                   </>
                 )}
               </div>
+
             </div>
           ))}
         </div>
       ) : (
         <table className={styles.table}>
-  <thead>
-    <tr>
-      {showColumns.produto && <th>Produto</th>}
-      {showColumns.cliente && <th>Cliente</th>}
-      {showColumns.situacao && <th>Situação</th>}
-      {showColumns.atividade && <th>Atualização</th>}
-      {showColumns.data_cadastro && <th>Data Cadastro</th>}
-      {showColumns.data_fim && <th>Data Fim</th>}
-      {showColumns.acoes && <th>Ações</th>}
-    </tr>
-  </thead>
-  <tbody>
-    {packageData.map((pkg) => (
-      <tr key={pkg.cnpj} className={styles.darkText}>
-        {showColumns.produto && <td>{pkg.projeto}</td>}
-        {showColumns.cliente && <td>{pkg.cliente}</td>}
-        {showColumns.situacao && <td className={getStatusColorClass(pkg.situacao)}>{getStatusText(pkg.situacao)}</td>}
-        {showColumns.atividade && <td>{pkg.atividade}</td>}
-        {showColumns.data_cadastro && <td>{formatDate(pkg.data_cadastro)}</td>}
-        {showColumns.data_fim && <td>{formatDate(pkg.data_fim)}</td>}
-        {showColumns.acoes && (
-          <td>
-            
-            <button
-              className={styles.btnDownload}
-              onClick={() => handleDownload(pkg.cnpj)}
-            >
-              <FontAwesomeIcon icon={faDownload} />
-            </button>
-          </td>
-        )}
-      </tr>
-    ))}
-  </tbody>
-</table>
+          <thead>
+            <tr>
+              {showColumns.produto && <th>Produto</th>}
+              {showColumns.cliente && <th>Cliente</th>}
+              {showColumns.situacao && <th>Situação</th>}
+              {showColumns.atividade && <th>Atualização</th>}
+              {showColumns.data_cadastro && <th>Data Cadastro</th>}
+              {showColumns.data_fim && <th>Data Fim</th>}
+              {showColumns.acoes && <th> <FontAwesomeIcon icon={faDownload} /> Ações/Dados</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {packageData.map((pkg) => (
+              <tr key={pkg.cnpj} className={styles.darkText}>
+                {showColumns.produto && <td>{pkg.projeto}</td>}
+                {showColumns.cliente && <td>{pkg.cliente}</td>}
+                {showColumns.situacao && <td className={getStatusColorClass(pkg.situacao)}>{getStatusText(pkg.situacao)}</td>}
+                {showColumns.atividade && <td>{pkg.atividade}</td>}
+                {showColumns.data_cadastro && <td>{formatDate(pkg.data_cadastro)}</td>}
+                {showColumns.data_fim && <td>{formatDate(pkg.data_fim)}</td>}
+
+                {showColumns.acoes && (
+
+                  <td>
+
+                    <button
+                      className={styles.btnDownload}
+                      onClick={() => handleDownload(pkg.cnpj)}
+                    >
+                      <FontAwesomeIcon icon={faCheck} />
+                      <span className={styles.tooltip}>Checklist</span>
+                    </button>
+                    <button
+                      className={styles.btnDownloadAtividades}
+                      onClick={() => handleDownloadAtividades(pkg.cnpj)}
+                    >
+                      <FontAwesomeIcon icon={faListCheck} />
+                      <span className={styles.tooltip}>Atividades</span>
+                    </button>
+                  </td>
+
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
 
       )}

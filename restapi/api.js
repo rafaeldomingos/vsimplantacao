@@ -17,7 +17,7 @@ const nodemailer = require('nodemailer');
 const fetch = require('node-fetch');
 const multer = require('multer');
 const path = require('path');
-
+const xlsx = require('node-xlsx').default;
 const fs = require('fs');
 const app = express();
 const portApi = 4001;
@@ -910,6 +910,174 @@ app.post('/api/form', async (req, res) => {
   } catch (error) {
     console.error('Erro ao salvar dados do formulário:', error);
     return res.status(500).json({ message: 'Erro interno do servidor.' });
+  }
+});
+
+// -------------- Rota para buscar atividades e gerar planilha filtrada por CNPJ
+app.get('/api/atividades/export', async (req, res) => {
+  const { cnpj } = req.query; // Obtém o CNPJ da query string
+  console.log(cnpj);
+  if (!cnpj) {
+    return res.status(400).send('CNPJ é obrigatório');
+  }
+
+  try {
+    const queryText = `
+      SELECT id, titulo, descricao, status, prioridade, data_inicio, data_fim, responsavel 
+      FROM public.atividades
+      WHERE projeto_cnpj = $1
+    `;
+    const result = await pool.query(queryText, [cnpj]);
+
+    if (result.rows.length === 0) {
+      return res.status(404).send('Nenhuma atividade encontrada para o CNPJ fornecido');
+    }
+
+    // Formatação dos dados para a planilha
+    const data = result.rows.map((row) => [
+      row.id,
+      row.titulo,
+      row.descricao,
+      row.status,
+      row.prioridade,
+      row.data_inicio ? row.data_inicio.toISOString().split('T')[0] : '', // Formatando data_inicio
+      row.data_fim ? row.data_fim.toISOString().split('T')[0] : '',       // Formatando data_fim
+      row.responsavel,
+    ]);
+
+    // Adicionando cabeçalhos
+    const columnHeaders = [
+      ['ID', 'Título', 'Descrição', 'Status', 'Prioridade', 'Data Início', 'Data Fim', 'Responsável'],
+    ];
+
+    // Criando a planilha
+    const worksheet = xlsx.build([{ name: 'Atividades', data: columnHeaders.concat(data) }]);
+
+    // Diretório onde o arquivo será salvo
+    const dirPath = path.join(__dirname, 'public');
+
+    // Verificar se o diretório existe, caso contrário, criá-lo
+    if (!fs.existsSync(dirPath)) {
+      fs.mkdirSync(dirPath);
+    }
+
+    // Definindo o caminho onde o arquivo será salvo
+    const filePath = path.join(dirPath, `${cnpj}.xlsx`);
+
+    // Salvando o arquivo no sistema
+    fs.writeFileSync(filePath, worksheet, 'binary');
+
+    // Enviar o arquivo salvo como resposta
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', `attachment; filename=${cnpj}.xlsx`);
+    res.sendFile(filePath);
+
+    // (Opcional) Remover o arquivo após o envio
+    // fs.unlinkSync(filePath);
+  } catch (error) {
+    console.error('Erro ao gerar planilha de atividades:', error);
+    res.status(500).send('Erro ao gerar planilha de atividades');
+  }
+});
+
+// ------------------ Rota para cadastro de atividades
+app.post('/api/atividades', async (req, res) => {
+  const { projeto_cnpj, titulo, descricao, data_inicio, data_fim, status, prioridade, responsavel } = req.body;
+  
+  try {
+    const result = await pool.query(
+      `INSERT INTO public.atividades (projeto_cnpj, titulo, descricao, data_inicio, data_fim, status, prioridade, responsavel)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *`,
+      [projeto_cnpj, titulo, descricao, data_inicio, data_fim, status, prioridade, responsavel]
+    );
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error('Erro ao criar atividade:', error);
+    res.status(500).send('Erro ao criar atividade');
+  }
+});
+
+// -------------- Rota para buscar atividades 
+app.get('/api/atividades', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM public.atividades');
+    res.status(200).json(result.rows);
+  } catch (error) {
+    console.error('Erro ao listar atividades:', error);
+    res.status(500).send('Erro ao listar atividades');
+  }
+});
+// -------------- Rota para buscar todas as atividades por CNPJ
+app.get('/api/atividades/cnpj/:cnpj', async (req, res) => {
+  const { cnpj } = req.params;
+  
+  try {
+    const result = await pool.query('SELECT * FROM public.atividades WHERE projeto_cnpj = $1 ORDER BY data_inicio ASC', [cnpj]);
+    if (result.rows.length > 0) {
+      res.status(200).json(result.rows);
+    } else {
+      res.status(404).send('Nenhuma atividade encontrada para o CNPJ fornecido');
+    }
+  } catch (error) {
+    console.error('Erro ao obter atividades:', error);
+    res.status(500).send('Erro ao obter atividades');
+  }
+});
+
+// -------------- Rota para buscar atividades por id
+app.get('/api/atividades/:id', async (req, res) => {
+  const { id } = req.params;
+  
+  try {
+    const result = await pool.query('SELECT * FROM public.atividades WHERE id = $1', [id]);
+    if (result.rows.length > 0) {
+      res.status(200).json(result.rows[0]);
+    } else {
+      res.status(404).send('Atividade não encontrada');
+    }
+  } catch (error) {
+    console.error('Erro ao obter atividade:', error);
+    res.status(500).send('Erro ao obter atividade');
+  }
+});
+
+// -------------- Rota para atualizar atividades
+app.put('/api/atividades/:id', async (req, res) => {
+  const { id } = req.params;
+  const { projeto_cnpj, titulo, descricao, data_inicio, data_fim, status, prioridade, responsavel } = req.body;
+  
+  try {
+    const result = await pool.query(
+      `UPDATE public.atividades
+       SET projeto_cnpj = $1, titulo = $2, descricao = $3, data_inicio = $4, data_fim = $5, status = $6, prioridade = $7, responsavel = $8
+       WHERE id = $9 RETURNING *`,
+      [projeto_cnpj, titulo, descricao, data_inicio, data_fim, status, prioridade, responsavel, id]
+    );
+    if (result.rows.length > 0) {
+      res.status(200).json(result.rows[0]);
+    } else {
+      res.status(404).send('Atividade não encontrada');
+    }
+  } catch (error) {
+    console.error('Erro ao atualizar atividade:', error);
+    res.status(500).send('Erro ao atualizar atividade');
+  }
+});
+
+// -------------- Rota para deletar atividades por id
+app.delete('/api/atividades/:id', async (req, res) => {
+  const { id } = req.params;
+  
+  try {
+    const result = await pool.query('DELETE FROM public.atividades WHERE id = $1 RETURNING *', [id]);
+    if (result.rows.length > 0) {
+      res.status(200).send('Atividade excluída com sucesso');
+    } else {
+      res.status(404).send('Atividade não encontrada');
+    }
+  } catch (error) {
+    console.error('Erro ao excluir atividade:', error);
+    res.status(500).send('Erro ao excluir atividade');
   }
 });
 

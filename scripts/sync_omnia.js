@@ -11,6 +11,7 @@ const etapaToSituacaoMap = {
   "Pendencia Fornecedor Externo": 5,
   "Treinamento Cliente": 13,
   "Monitoramento/Validacao": 11,
+  "Entrega/Sucesso do Cliente": 12,
   "Cancelado": 6
 };
 
@@ -23,7 +24,7 @@ async function updateSituacao() {
       }
     });
 
-    if (!response.ok) {
+  if (!response.ok) {
       throw new Error(`Erro na resposta da API: ${response.statusText}`);
     }
 

@@ -48,7 +48,7 @@
     "app/questionario-omnia/page.tsx_bkp",
     "components/autenticado.tsx_bkp",
     "components/Sidebar/ExpandMenu.tsx_bkp"
-  ],
+, ".next/types/app/cronograma/page.tsx"  ],
   "exclude": ["node_modules"]
 }
 

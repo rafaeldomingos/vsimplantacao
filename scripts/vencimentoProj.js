@@ -51,9 +51,11 @@ async function checkProjects() {
 
                 // Verifica se a data atual é maior do que a data limite
                 if (today.isAfter(dueDate)) {
-                    if (situacao !== 10) { // Atualiza somente se o status não estiver já como "Atrasado"
+                    if (situacao !== 10 && situacao !== 12) { // Atualiza somente se o status não for "Atrasado" (10) ou "Finalizado" (12)
                         await updateProjectStatus(protocolo_vsomnia, "10");
+
                     }
+
                 }
             }
         }

@@ -198,7 +198,7 @@ const Sidebar: React.FC = () => {
         <li className="menu-item">
           <LinkItem
             title="Cronograma"
-            href="/calendar"
+            href="/cronograma"
             icon={Calendar}
             isSidebarOpen={isSidebarOpen}
             disabled={!isAuthenticated}

@@ -13,9 +13,62 @@
   gap: 10px;
   margin-bottom: 20px;
 }
+/* CSS para os botões */
+.btnDownload, .btnDownloadAtividades {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin: 0 10px; /* Espaço entre os botões */
+  padding: 0; /* Remove o preenchimento padrão */
+  position: relative; /* Necessário para o posicionamento do tooltip */
+}
 
-.btnDownload {
-  color: #26734D;  /* Verde Escuro */
+/* Tamanho dos ícones */
+.btnDownload svg, .btnDownloadAtividades svg {
+  font-size: 22px; /* Tamanho do ícone */
+}
+
+/* Cor específica para o botão de download */
+.btnDownload svg {
+  color: #298a26; /* Verde Escuro */
+}
+
+/* Cor específica para o botão de atividades */
+.btnDownloadAtividades svg {
+  color: #1e0d5a; /* Cor personalizada */
+}
+
+/* Cor do ícone ao passar o mouse (opcional) */
+.btnDownload:hover svg {
+  color: #1c5d3b; /* Cor ao passar o mouse */
+}
+
+.btnDownloadAtividades:hover svg {
+  color: #0a083d; /* Cor ao passar o mouse */
+}
+
+/* Tooltip */
+.tooltip {
+  visibility: hidden;
+  width: 120px;
+  background-color: #555;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* Ajuste a posição conforme necessário */
+  left: 50%;
+  margin-left: -60px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btnDownload:hover .tooltip,
+.btnDownloadAtividades:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
 }
 
 .btnMode {

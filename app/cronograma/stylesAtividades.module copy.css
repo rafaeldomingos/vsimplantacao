@@ -1,0 +1,222 @@
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  font-weight: bold;
+  color: #383636;
+  box-sizing: border-box; /* Garantir que o padding não cause overflow */
+  overflow-x: auto; /* Adicionar rolagem horizontal se necessário */
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.projectSection {
+  margin-bottom: 20px;
+}
+
+.projectHeader {
+  cursor: pointer;
+  background-color: #f3ebeb;
+  border: 1px solid #111111;
+  padding: 10px 15px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden; /* Evitar overflow no cabeçalho do projeto */
+}
+.projectHeader:hover {
+  transform: translateY(-1.5px); /* Levanta o botão um pouco */
+  box-shadow: 2 3px 6px rgba(145, 7, 7, 0.4); /* Sombra um pouco mais pronunciada */
+}
+
+.projectTitle {
+  color: #302e2e;
+  margin: 0;
+  font-size: 1.0em;
+  white-space: nowrap; /* Evitar quebra de linha */
+  overflow: hidden;
+  text-overflow: ellipsis; /* Evitar overflow de texto */
+}
+
+.progressContainer {
+  width: 400px;
+}
+.progressBar {
+  align-items: center;
+  padding: 15px; /* Ajusta o padding para manter o tamanho */
+  height: 25px; /* Altura da barra de progresso */
+  width: 400px; /* Define a largura fixa da barra de progresso */
+  background-color: #303f97;
+  border-radius: 10px;
+  position: relative;
+}
+
+/* Estilo do texto dentro da barra de progresso */
+.progressText {
+  font-size: 0.8em; /* Tamanho do texto */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+}
+
+.tableContainer {
+  max-width: 150%;
+  margin-top: 10px;
+  overflow-x: auto; /* Adicionar rolagem horizontal para tabelas */
+}
+
+.activityTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto; /* Ajustar as colunas conforme o conteúdo */
+}
+
+.activityTable th,
+.activityTable td {
+  border: 1px solid #9e9999;
+  padding: 8px;
+  text-align: flex;
+  overflow: auto; /* Evitar overflow no conteúdo das células */
+  text-overflow: ellipsis; /* Evitar overflow de texto */
+}
+
+.columnTitle {
+  background-color: #f7f7f7;
+}
+
+.status {
+  text-transform: capitalize;
+}
+
+.aberto {
+  color: #007bff;
+}
+
+.em-progresso {
+  color: #8b6f1a;
+}
+
+.concluída {
+  color: #221279;
+}
+
+.baixa {
+  color: #146633;
+}
+
+.media {
+  color: #ffc107;
+}
+
+.alta {
+  color: #dc3545;
+}
+
+.button {
+  display: inline-block;
+  padding: 6px 12px; 
+  border: none;
+  border-radius: 15px;
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  margin: 4px;
+  transition: background-color 0.3s, transform 0.3s; 
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+}
+
+.buttonEdit {
+  background: linear-gradient(145deg, #007bff, #0056b3); 
+}
+
+.buttonComplete {
+  background: linear-gradient(145deg, #28a745, #1e7e34); 
+}
+
+.buttonDelete {
+  background: linear-gradient(145deg, #dc3545, #c82333); 
+}
+
+.button:hover {
+  transform: translateY(-1px); 
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2); 
+}
+
+.button-container {
+  display: flex;
+  justify-content: center; 
+  gap: 8px; 
+}
+
+.buttonAdd,
+.buttonSubmit,
+.buttonCancel {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.buttonAdd {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.buttonSubmit {
+  background-color: #28a745;
+  color: #fff;
+}
+
+.buttonCancel {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+.formContainer {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  padding: 20px;
+  border: 1px solid #e1e1e1;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  margin: 0 auto;
+  margin-top: 20px;
+}
+
+.formLabel {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.formInput,
+.formSelect,
+.formTextarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.formTextarea {
+  height: 100px;
+}
+
+@media (max-width: 768px) {
+  .formContainer {
+    padding: 15px;
+  }
+}

@@ -253,10 +253,11 @@ const FormularioProdutos = () => {
     ],
     VERSATIL: [
       { label: 'Informações Usuários Versatil', name: 'informacoes_usuarios_versatil', type: 'text', required: true },
-      { label: 'Etapas Funil Esteira', name: 'etapas_funil_esteira', type: 'text', required: true, description: 'Ex.: Ao Encerrar como Demanda Futura (Criar outro protocolo dentro de 30 dias) Ao Converter o Lead em Venda (Criar outro protocolo dentro de 5 dias)' }
+      { label: 'Etapas Funil Esteira', name: 'etapas_funil_esteira', type: 'text', required: true, description: 'Ex.: Ao Encerrar como Demanda Futura (Criar outro protocolo dentro de 30 dias) Ao Converter o Lead em Venda (Criar outro protocolo dentro de 5 dias)' },
+      { label: 'Automação', name: 'automacao', type: 'text', required: true, description: 'Ex.: Ao Encerrar como Demanda Futura (Criar outro protocolo dentro de 30 dias) Ao Converter o Lead em Venda (Criar outro protocolo dentro de 5 dias)' }
     ],
     GESTAO: [
-      { label: 'Informações Usuários Versatil', name: 'informacoes_usuarios_versatil', type: 'text', required: true, description: "Setor || Status (Operação ou supervisão) || Nome operador || Email de operador Ex.: Administrativo, Gerente, BENJAMIM PENTEADO, benjamim.penteado@vsphone.com.br || Financeiro, operador, MARIA BETANIA, maria.betania@vsphone.com.br" },
+      { label: 'Informações Usuários Gestão', name: 'informacoes_usuarios_versatil', type: 'text', required: true, description: "Setor || Status (Operação ou supervisão) || Nome operador || Email de operador Ex.: Administrativo, Gerente, BENJAMIM PENTEADO, benjamim.penteado@vsphone.com.br || Financeiro, operador, MARIA BETANIA, maria.betania@vsphone.com.br" },
       { label: 'URL Vsphone', name: 'url_vsphone', type: 'text', required: true },
       { label: 'Automação', name: 'automacao', type: 'text', required: true, description: 'Ex.: Ao Encerrar como Demanda Futura (Criar outro protocolo dentro de 30 dias) Ao Converter o Lead em Venda (Criar outro protocolo dentro de 5 dias)' }
     ],
