@@ -238,7 +238,7 @@ const FormularioInicial = () => {
           </div>
           <div className={`${styles.formColumn}`}>
             <label htmlFor="tel2" className={`${styles.label} block text-sm font-medium text-gray-700`}>
-              <FontAwesomeIcon icon={faPhone} className={styles.icon} /> Telefone (tcnico)
+              <FontAwesomeIcon icon={faPhone} className={styles.icon} /> Telefone (técnico)
             </label>
             <input
               type="text"

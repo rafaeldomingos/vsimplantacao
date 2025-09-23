@@ -36,10 +36,10 @@ async function updateSituacao() {
       const protocoloOmnia = pacote.protocolo_vsomnia;
       const situacaoAtual = pacote.situacao; // Situação atual já disponível no pacote
       
-      if (situacaoAtual === 10) {
-        console.log(`Situação do protocolo ${protocoloOmnia} é 10, não será consultado no Omnia.`);
-        continue; // Pular para o próximo pacote
-      }
+    //  if (situacaoAtual === 10) {
+    //    console.log(`Situação do protocolo ${protocoloOmnia} é 10, não será consultado no Omnia.`);
+    //    continue; // Pular para o próximo pacote
+    //  }
       
       if (protocoloOmnia) {
         // Fazendo a requisição GET para obter a situação do protocolo Omnia

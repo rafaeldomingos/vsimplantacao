@@ -22,6 +22,23 @@ const fs = require('fs');
 const app = express();
 const portApi = 4001;
 
+// Importa o Sequelize e os modelos do arquivo database.js
+const { sequelize, Configuracao, Projeto, Usuario, FormularioVsPhone } = require('./models/database');
+const {updateSituacao} = require('./config/sync_omnia');
+
+
+
+
+// Verifica se a conexão com o banco de dados está funcionando (opcional)
+sequelize.authenticate()
+  .then(() => {
+    console.log('Conexão com o banco de dados estabelecida com sucesso.');
+  })
+  .catch(err => {
+    console.error('Erro ao conectar com o banco de dados:', err);
+  });
+
+
 // Token API Auth estático (header auth param: x-access-token)
 const staticToken = 'eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ';
 const { createClient } = require('redis');
@@ -237,6 +254,7 @@ const generatePDF = (data) => {
 };
 
 // Criação das tabelas de projetos, usuários e formulários (se não existirem)
+/*
 async function createTables() {
   try {
 
@@ -392,8 +410,9 @@ async function createTables() {
   }
 }
 createTables(); // Executa função que cria tabelas "default"
-
+*/
 // Função para validar senha do usuário
+/*
 async function validatePassword(username, password) {
   try {
     const query = 'SELECT * FROM usuarios WHERE email = $1;';
@@ -409,6 +428,31 @@ async function validatePassword(username, password) {
     return false;
   }
 }
+*/
+// Função para validar senha do usuário usando Sequelize
+async function validatePassword(username, password) {
+  try {
+    // Busca o usuário pelo nome de usuário (ou email) usando Sequelize
+    const user = await Usuario.findOne({ where: { email: username } });
+
+    // Se o usuário não for encontrado, retorna false
+    if (!user) {
+      return false;
+    }
+
+    // Compara a senha fornecida com a senha armazenada usando bcrypt
+    const isValid = await bcrypt.compare(password, user.password);
+
+    // Retorna o resultado da validação da senha
+    return isValid;
+  } catch (err) {
+    console.error('Erro ao validar senha:', err);
+    return false;
+  }
+}
+
+
+
 
 // Função para determinar o risco com base no uso percentual
 const determineRisk = (usagePercent) => {
@@ -539,6 +583,7 @@ app.post('/api/send-email', async (req, res) => {
   }
 });
 
+/*
 // Endpoint para gerar e retornar o PDF
 app.get('/api/generate-pdf/:cnpj', async (req, res) => {
   const { cnpj } = req.params;
@@ -585,7 +630,58 @@ app.get('/api/generate-pdf/:cnpj', async (req, res) => {
     res.status(500).send('Erro ao gerar o PDF.');
   }
 });
+*/
+// Endpoint para gerar e retornar o PDF
+app.get('/api/generate-pdf/:cnpj', async (req, res) => {
+  const { cnpj } = req.params;
 
+  try {
+    // Buscar dados do projeto no banco de dados usando Sequelize
+    const projeto = await Projeto.findOne({
+      where: { cnpj },
+      attributes: ['form_json'] // Buscando apenas o campo 'form_json'
+    });
+
+    // Verifica se o projeto foi encontrado
+    if (!projeto) {
+      return res.status(404).send('Projeto não encontrado.');
+    }
+
+    const jsonData = projeto.form_json;
+
+    // Verificar se jsonData é um objeto ou string JSON e fazer a conversão se necessário
+    let data;
+    if (typeof jsonData === 'string') {
+      data = JSON.parse(jsonData);
+    } else {
+      data = jsonData;
+    }
+
+    // Gerar PDF com os dados
+    const pdfDoc = generatePDF(data);
+
+    // Definir o cabeçalho de resposta para PDF
+    res.setHeader('Content-Disposition', 'attachment; filename=projeto.pdf');
+    res.setHeader('Content-Type', 'application/pdf');
+
+    // Enviar o PDF como resposta
+    const passThrough = new PassThrough();
+    pipeline(pdfDoc, passThrough, (err) => {
+      if (err) {
+        console.error('Pipeline falhou.', err);
+        res.status(500).send('Erro ao gerar o PDF.');
+      }
+    });
+
+    passThrough.pipe(res);
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Erro ao gerar o PDF.');
+  }
+});
+
+/*
 // -------------- Rota de configuracoes
 app.post('/api/configuracoes', async (req, res) => {
   const {
@@ -626,6 +722,53 @@ app.post('/api/configuracoes', async (req, res) => {
     res.status(500).json({ error: 'Erro ao salvar configurações' });
   }
 });
+*/
+
+// -------------- Rota de configuracoes
+app.post('/api/configuracoes', async (req, res) => {
+  const {
+    nome_sistema,
+    idioma,
+    fuso_horario,
+    dias_vencimento,
+    dias_tolerancia,
+    prioridades,
+    templates_projeto,
+    campos_personalizados,
+    estados_tarefa,
+    notificacoes,
+    alertas,
+    integracoes,
+    automacao
+  } = req.body;
+
+  try {
+    // Criar nova configuração usando Sequelize
+    const newConfig = await Configuracao.create({
+      nome_sistema,
+      idioma,
+      fuso_horario,
+      dias_vencimento,
+      dias_tolerancia,
+      prioridades,
+      templates_projeto,
+      campos_personalizados,
+      estados_tarefa,
+      notificacoes,
+      alertas,
+      integracoes,
+      automacao
+    });
+
+    // Retorna a nova configuração criada
+    res.status(200).json(newConfig);
+  } catch (error) {
+    console.error('Erro ao salvar configurações:', error);
+    res.status(500).json({ error: 'Erro ao salvar configurações' });
+  }
+});
+
+
 
 // --------------- Rota para subir foto
 // Configuração do multer para armazenamento de arquivos
@@ -693,6 +836,7 @@ app.post('/api/user/auth', async (req, res) => {
 });
 
 // -------------- Endpoint para login e armazenamento de e-mail
+/*
 app.post('/api/user/login', async (req, res) => {
   const { email, password } = req.body;
 
@@ -701,6 +845,7 @@ app.post('/api/user/login', async (req, res) => {
   }
 
   try {
+    
     const query = 'SELECT * FROM usuarios WHERE email = $1;';
     const { rows } = await pool.query(query, [email]);
 
@@ -724,6 +869,47 @@ app.post('/api/user/login', async (req, res) => {
     }
   } catch (error) {
     console.error('Erro ao autenticar usuÃ¡rio:', error);
+    return res.status(500).json({ message: 'Erro interno do servidor.' });
+  }
+});
+*/
+app.post('/api/user/login', async (req, res) => {
+  const { email, password } = req.body;
+
+  // Verifica se o email e senha foram fornecidos
+  if (!email || !password) {
+    return res.status(400).json({ message: 'E-mail e senha são obrigatórios.' });
+  }
+
+  try {
+    // Usa Sequelize para buscar o usuário pelo email
+    const user = await Usuario.findOne({ where: { email } });
+
+    // Verifica se o usuário foi encontrado
+    if (!user) {
+      return res.status(401).json({ message: 'E-mail ou senha inválidos.' });
+    }
+
+    // Verifica se a senha fornecida é válida
+    const validPassword = await bcrypt.compare(password, user.password);
+
+    if (validPassword) {
+      // Cria a sessão do usuário sem a senha
+      const userSession = { email, isLoggedIn: true, ...user.toJSON() };
+
+      // Remove a senha do objeto userSession antes de armazená-lo e enviá-lo na resposta
+      delete userSession.password;
+
+      // Armazena a sessão do usuário no Redis
+      await redisClient.set(email, JSON.stringify(userSession));
+
+      // Retorna a sessão do usuário como resposta
+      return res.status(200).json({ message: 'Usuário autenticado com sucesso.', user: userSession });
+    } else {
+      return res.status(401).json({ message: 'E-mail ou senha inválidos.' });
+    }
+  } catch (error) {
+    console.error('Erro ao autenticar usuário:', error);
     return res.status(500).json({ message: 'Erro interno do servidor.' });
   }
 });
@@ -758,6 +944,7 @@ app.post('/api/user/logout', verifyStaticToken, async (req, res) => {
   }
 });
 
+/*
 // -------------- Rota para atualizar senha (METODO: PUT)
 app.put('/api/user/:username/password', verifyStaticToken, async (req, res) => {
   const { username } = req.params;
@@ -782,11 +969,45 @@ app.put('/api/user/:username/password', verifyStaticToken, async (req, res) => {
     return res.status(500).json({ message: 'Erro interno do servidor.' });
   }
 });
+*/
+// -------------- Rota para atualizar senha (METODO: PUT)
+app.put('/api/user/:username/password', verifyStaticToken, async (req, res) => {
+  const { username } = req.params;
+  const { password } = req.body;
+
+  // Verifica se a senha foi fornecida
+  if (!password) {
+    return res.status(400).json({ message: 'Senha é obrigatória.' });
+  }
+
+  try {
+    // Hash da nova senha
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // Atualiza a senha do usuário usando Sequelize
+    const [updated] = await Usuario.update(
+      { password: hashedPassword }, // Define a nova senha
+      { where: { username } } // Busca o usuário pelo nome de usuário (ou email)
+    );
+
+    // Verifica se a atualização ocorreu
+    if (updated === 0) {
+      return res.status(404).json({ message: 'Usuário não encontrado.' });
+    }
+
+    // Retorna uma resposta de sucesso
+    return res.status(200).json({ message: 'Senha atualizada com sucesso.' });
+  } catch (error) {
+    console.error('Erro ao atualizar senha:', error);
+    return res.status(500).json({ message: 'Erro interno do servidor.' });
+  }
+});
+
 
 // -------------- Rota para abrir lead no Omnia (METODO: POST)
 app.post('/api/omnia', async (req, res) => {
   try {
-    const { cnpj, produto, nomeContato, canal, campanha, email1, email2, cliente, descricao, telefone1, telefone2, responsavelLead, ambiente, Equipe, cidade, contato2, fantasia, checklistDownload } = req.body;
+    const { cnpj, produto, nomeContato, canal, campanha, email1, email2, cliente, descricao, telefone1, telefone2, responsavelLead, ambiente, Equipe, cidade, contato2, fantasia, checklistDownload, logradouro } = req.body;
 
     const vsomniaResponse = await fetch('https://virtual.vsomnia.com.br:8443/api/externo/lead', {
       method: 'POST',
@@ -808,12 +1029,15 @@ app.post('/api/omnia', async (req, res) => {
         "telefone1": telefone1,
         "telefone2": telefone2,
         "responsavelLead": responsavelLead,
+        "respcomercial": responsavelLead,
         "ambiente": ambiente,
         "Equipe": Equipe,
         "cidade": cidade,
         "Contatos Secundários": contato2,
         "fantasia": fantasia,
-        "checklistDownload": checklistDownload
+        "checklistDownload": checklistDownload,
+        "logradouro": logradouro
+
       }),
     });
 
@@ -913,6 +1137,7 @@ app.post('/api/form', async (req, res) => {
   }
 });
 
+/*
 // -------------- Rota para buscar atividades e gerar planilha filtrada por CNPJ
 app.get('/api/atividades/export', async (req, res) => {
   const { cnpj } = req.query; // Obtém o CNPJ da query string
@@ -979,7 +1204,77 @@ app.get('/api/atividades/export', async (req, res) => {
     res.status(500).send('Erro ao gerar planilha de atividades');
   }
 });
+*/
 
+// -------------- Rota para buscar atividades e gerar planilha filtrada por CNPJ
+app.get('/api/atividades/export', async (req, res) => {
+  const { cnpj } = req.query; // Obtém o CNPJ da query string
+
+  console.log(cnpj);
+  if (!cnpj) {
+    return res.status(400).send('CNPJ é obrigatório');
+  }
+
+  try {
+    // Usando Sequelize para buscar as atividades com base no CNPJ
+    const atividades = await Atividade.findAll({
+      where: { projeto_cnpj: cnpj },
+      attributes: ['id', 'titulo', 'descricao', 'status', 'prioridade', 'data_inicio', 'data_fim', 'responsavel']
+    });
+
+    if (atividades.length === 0) {
+      return res.status(404).send('Nenhuma atividade encontrada para o CNPJ fornecido');
+    }
+
+    // Formatação dos dados para a planilha
+    const data = atividades.map((row) => [
+      row.id,
+      row.titulo,
+      row.descricao,
+      row.status,
+      row.prioridade,
+      row.data_inicio ? row.data_inicio.toISOString().split('T')[0] : '', // Formatando data_inicio
+      row.data_fim ? row.data_fim.toISOString().split('T')[0] : '',       // Formatando data_fim
+      row.responsavel,
+    ]);
+
+    // Adicionando cabeçalhos
+    const columnHeaders = [
+      ['ID', 'Título', 'Descrição', 'Status', 'Prioridade', 'Data Início', 'Data Fim', 'Responsável'],
+    ];
+
+    // Criando a planilha
+    const worksheet = xlsx.build([{ name: 'Atividades', data: columnHeaders.concat(data) }]);
+
+    // Diretório onde o arquivo será salvo
+    const dirPath = path.join(__dirname, 'public');
+
+    // Verificar se o diretório existe, caso contrário, criá-lo
+    if (!fs.existsSync(dirPath)) {
+      fs.mkdirSync(dirPath);
+    }
+
+    // Definindo o caminho onde o arquivo será salvo
+    const filePath = path.join(dirPath, `${cnpj}.xlsx`);
+
+    // Salvando o arquivo no sistema
+    fs.writeFileSync(filePath, worksheet, 'binary');
+
+    // Enviar o arquivo salvo como resposta
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', `attachment; filename=${cnpj}.xlsx`);
+    res.sendFile(filePath);
+
+    // (Opcional) Remover o arquivo após o envio
+    // fs.unlinkSync(filePath);
+  } catch (error) {
+    console.error('Erro ao gerar planilha de atividades:', error);
+    res.status(500).send('Erro ao gerar planilha de atividades');
+  }
+});
+
+
+/*
 // ------------------ Rota para cadastro de atividades
 app.post('/api/atividades', async (req, res) => {
   const { projeto_cnpj, titulo, descricao, data_inicio, data_fim, status, prioridade, responsavel } = req.body;
@@ -996,6 +1291,32 @@ app.post('/api/atividades', async (req, res) => {
     res.status(500).send('Erro ao criar atividade');
   }
 });
+*/
+// -------------- Rota para adicionar nova atividade
+app.post('/api/atividades', async (req, res) => {
+  const { projeto_cnpj, titulo, descricao, data_inicio, data_fim, status, prioridade, responsavel } = req.body;
+  
+  try {
+    // Usando Sequelize para criar uma nova atividade
+    const novaAtividade = await Atividade.create({
+      projeto_cnpj,
+      titulo,
+      descricao,
+      data_inicio,
+      data_fim,
+      status,
+      prioridade,
+      responsavel
+    });
+
+    // Retorna a nova atividade criada
+    res.status(201).json(novaAtividade);
+  } catch (error) {
+    console.error('Erro ao criar atividade:', error);
+    res.status(500).send('Erro ao criar atividade');
+  }
+});
+
 
 // -------------- Rota para buscar atividades 
 app.get('/api/atividades', async (req, res) => {
@@ -1081,40 +1402,88 @@ app.delete('/api/atividades/:id', async (req, res) => {
   }
 });
 
+
 // -------------- Rota para atualizar a situação/estado de um projeto
 app.put('/api/proj/situacao', verifyStaticToken, async (req, res) => {
   try {
     const { protocolo_omnia, situacao } = req.body;
-    const query = `
-      UPDATE projetos
-      SET situacao = $1
-      WHERE protocolo_vsomnia = $2
-      RETURNING *;
-    `;
-    const { rows } = await pool.query(query, [situacao, protocolo_omnia]);
-    if (rows.length === 0) {
+
+    // Verifica se os parâmetros obrigatórios estão presentes
+    if (!protocolo_omnia || situacao === undefined) {
+      return res.status(400).send('Protocolo e situação são obrigatórios.');
+    }
+
+    // Atualiza o campo "situação" do projeto onde o protocolo_vsomnia for encontrado
+    const [updated] = await Projeto.update({ situacao }, {
+      where: { protocolo_vsomnia: protocolo_omnia }  // Mapeia o parâmetro protocolo_omnia para a coluna protocolo_vsomnia
+    });
+
+    // Se nenhum projeto foi atualizado, significa que o projeto não foi encontrado
+    if (updated === 0) {
       return res.status(404).send('Projeto não encontrado.');
     }
-    res.status(200).send(rows[0]);
+
+    // Se o projeto foi atualizado com sucesso
+    res.status(200).send('Situação do projeto atualizada com sucesso.');
+  
   } catch (err) {
     console.error('Erro ao atualizar situação do projeto:', err);
     res.status(500).send('Erro ao atualizar situação do projeto.');
   }
 });
 
+
+// -------------- Rota para atualizar a situação/estado de um projeto
+
+/*
+app.put('/api/proj/situacao', verifyStaticToken, async (req, res) => {
+  try {
+    //const { protocolo_omnia, situacao } = req.body;
+    //const query = `
+    //  UPDATE projetos
+     // SET situacao = $1
+    //  WHERE protocolo_vsomnia = $2
+     // RETURNING *;
+    //`;
+    //const { rows } = await pool.query(query, [situacao, protocolo_omnia]);
+   // if (rows.length === 0) {
+    //  return res.status(404).send('Projeto não encontrado.');
+   // }
+   // res.status(200).send(rows[0]);
+   const [updated] = await Projeto.update({ situacao }, {
+    where: { protocolo_vsomnia }
+  });
+  if (!updated) {
+    return res.status(404).send('Projeto não encontrado.');
+  }
+  res.status(200).send('Situação do projeto atualizada com sucesso.');
+  
+  } catch (err) {
+    console.error('Erro ao atualizar situação do projeto:', err);
+    res.status(500).send('Erro ao atualizar situação do projeto.');
+  }
+});
+*/
 // -------------- Rota para adicionar novo projeto
 app.post('/api/proj', verifyStaticToken, async (req, res) => {
   try {
     const { cnpj, cliente, projeto, tel1, tel2, email1, email2, contato1, contato2, logradouro, cidade_uf, protocolo_vsomnia, form_json, url_download } = req.body;
-    const query = `
-      INSERT INTO projetos (cnpj, cliente, projeto, tel1, tel2, email1, email2, contato1, contato2, logradouro, cidade_uf, protocolo_vsomnia, form_json, url_download)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
-      RETURNING *;
-    `;
-    const { rows } = await pool.query(query, [cnpj, cliente, projeto, tel1, tel2, email1, email2, contato1, contato2, logradouro, cidade_uf, protocolo_vsomnia, form_json, url_download]);
-    res.status(201).send(rows[0]);
-  } catch (err) {
-    console.error('Erro ao adicionar projeto:', err);
+    //const query = `
+    //  INSERT INTO projetos (cnpj, cliente, projeto, tel1, tel2, email1, email2, contato1, contato2, logradouro, cidade_uf, protocolo_vsomnia, form_json, url_download)
+     // VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+    //  RETURNING *;
+    //`;
+    
+    //const { rows } = await pool.query(query, [cnpj, cliente, projeto, tel1, tel2, email1, email2, contato1, contato2, logradouro, cidade_uf, protocolo_vsomnia, form_json, url_download]);
+    //res.status(201).send(rows[0]);
+    const novoProjeto = await Projeto.create({
+      cnpj, cliente, projeto, tel1, tel2, email1, email2, contato1, contato2, logradouro, cidade_uf, protocolo_vsomnia, form_json, url_download
+    });
+    res.status(201).json(novoProjeto);
+    
+    
+  } catch (error) {
+    console.error('Erro ao adicionar projeto:', error);
     res.status(500).send('Erro ao adicionar projeto.');
   }
 });
@@ -1137,26 +1506,39 @@ app.delete('/api/proj/:cnpj', verifyStaticToken, async (req, res) => {
     const { cnpj
 
     } = req.params;
-    const query = 'DELETE FROM projetos WHERE cnpj = $1 RETURNING *;';
-    const { rows } = await pool.query(query, [cnpj]);
+    //const query = 'DELETE FROM projetos WHERE cnpj = $1 RETURNING *;';
+    //const { rows } = await pool.query(query, [cnpj]);
 
-    if (rows.length === 0) {
-      return res.status(404).send('Projeto não encontrado para deletar.');
+    //if (rows.length === 0) {
+    //  return res.status(404).send('Projeto não encontrado para deletar.');
+   // }
+
+    //res.status(200).send('Cadastro deletado');
+    const deleted = await Projeto.destroy({ where: { cnpj } });
+    if (!deleted) {
+      return res.status(404).send('Projeto não encontrado.');
     }
+    res.status(200).send('Projeto deletado com sucesso.');
 
-    res.status(200).send('Cadastro deletado');
   } catch (err) {
     console.error(err);
     res.status(500).send('erro');
   }
 });
 
+/*
 // -------------- Rota para buscar projeto por CNPJ (METODO: GET)
 app.get('/api/proj/:cnpj', verifyStaticToken, async (req, res) => {
   try {
     const { cnpj } = req.params;
-    const query = 'SELECT * FROM projetos WHERE cnpj = $1;';
-    const { rows } = await pool.query(query, [cnpj]);
+    //const query = 'SELECT * FROM projetos WHERE cnpj = $1;';
+    //const { rows } = await pool.query(query, [cnpj]);
+    const projeto = await Projeto.findOne({ where: { cnpj } });
+    if (!projeto) {
+      return res.status(404).send('Projeto não encontrado.');
+}
+res.status(200).json(projeto);
+
 
     if (rows.length === 0) {
       return res.status(404).send('Projeto não encontrado.');
@@ -1168,6 +1550,28 @@ app.get('/api/proj/:cnpj', verifyStaticToken, async (req, res) => {
     res.status(500).send('Erro ao buscar projeto.');
   }
 });
+*/
+// -------------- Rota para buscar projeto por CNPJ (METODO: GET)
+app.get('/api/proj/:cnpj', verifyStaticToken, async (req, res) => {
+  try {
+    const { cnpj } = req.params;
+
+    // Usando Sequelize para buscar o projeto pelo CNPJ
+    const projeto = await Projeto.findOne({ where: { cnpj } });
+
+    // Verifica se o projeto foi encontrado
+    if (!projeto) {
+      return res.status(404).send('Projeto não encontrado.');
+    }
+
+    // Retorna o projeto encontrado
+    res.status(200).json(projeto);
+  } catch (err) {
+    console.error('Erro ao buscar projeto:', err);
+    res.status(500).send('Erro ao buscar projeto.');
+  }
+});
+
 
 // -------------- Rota para buscar usuário autenticado
 app.post('/api/user/autenticado', verifyStaticToken, async (req, res) => {
@@ -1205,7 +1609,7 @@ app.post('/api/user/autenticado', verifyStaticToken, async (req, res) => {
     res.status(500).json({ message: 'Erro interno do servidor.' });
   }
 });
-
+/*
 // -------------- Rota para deletar um usuário (METODO: DELETE)
 app.delete('/api/user/:username', verifyStaticToken, async (req, res) => {
   try {
@@ -1223,7 +1627,33 @@ app.delete('/api/user/:username', verifyStaticToken, async (req, res) => {
     res.status(500).send('Erro ao deletar usuário.');
   }
 });
+*/
 
+// -------------- Rota para deletar usuário
+app.delete('/api/user/:username', verifyStaticToken, async (req, res) => {
+  try {
+    const { username } = req.params;
+
+    // Usando Sequelize para deletar o usuário
+    const deletedUser = await Usuario.destroy({
+      where: { username }
+    });
+
+    // Verifica se o usuário foi encontrado e deletado
+    if (!deletedUser) {
+      return res.status(404).send('Usuário não encontrado.');
+    }
+
+    res.status(200).json({ message: 'Usuário deletado com sucesso.' });
+  } catch (err) {
+    console.error('Erro ao deletar usuário:', err);
+    res.status(500).send('Erro ao deletar usuário.');
+  }
+});
+
+
+
+/*
 // -------------- Rota para buscar todos os usuários
 app.get('/api/userall', verifyStaticToken, async (req, res) => {
   try {
@@ -1272,7 +1702,100 @@ app.post('/api/user', verifyStaticToken, async (req, res) => {
     }
     // Hash da senha
     const hashedPassword = await bcrypt.hash(password, 10);
+
+*/
+// -------------- Rota para buscar todos os usuários
+app.get('/api/userall', verifyStaticToken, async (req, res) => {
+  try {
+    // Usando Sequelize para buscar todos os usuários
+    const users = await Usuario.findAll();
+
+    // Retorna todos os usuários encontrados
+    res.status(200).json(users);
+  } catch (err) {
+    console.error('Erro ao buscar usuários:', err);
+    res.status(500).send('Erro ao buscar usuários.');
+  }
+});
+
+// -------------- Rota para adicionar usuário
+app.post('/api/user', verifyStaticToken, async (req, res) => {
+  const {
+    username,
+    password,
+    email,
+    tipo,
+    add_user,
+    del_user,
+    updated_user,
+    add_proj,
+    update_proj,
+    status_proj,
+    change_pass,
+    rel_fechados,
+    rel_qtd,
+    rel_envio,
+    alerta_atraso,
+    alerta_atividade,
+    pipeline,
+    chart
+  } = req.body;
+
+  // Verifica se os campos obrigatórios foram fornecidos
+  if (!username || !password || !email || !tipo) {
+    return res.status(400).json({ message: 'Username, password, email e tipo são obrigatórios.' });
+  }
+
+  try {
+    // Verificar se o email ou username já existe usando Sequelize
+    const existingUser = await Usuario.findOne({
+      where: {
+        [Sequelize.Op.or]: [
+          { email: email },
+          { username: username }
+        ]
+      }
+    });
+
+    if (existingUser) {
+      return res.status(400).json({ message: 'Email ou username já existe.' });
+    }
+
+    // Hash da senha
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // Criar novo usuário usando Sequelize
+    const newUser = await Usuario.create({
+      username,
+      password: hashedPassword,
+      email,
+      tipo,
+      add_user,
+      del_user,
+      updated_user,
+      add_proj,
+      update_proj,
+      status_proj,
+      change_pass,
+      rel_fechados,
+      rel_qtd,
+      rel_envio,
+      alerta_atraso,
+      alerta_atividade,
+      pipeline,
+      chart
+    });
+
+    // Retorna o novo usuário criado
+    res.status(201).json(newUser);
+  } catch (err) {
+    console.error('Erro ao adicionar usuário:', err);
+    res.status(500).send('Erro ao adicionar usuário.');
+  }
+});
+
     // Inserir novo usuário
+    /*
     const insertQuery = `
       INSERT INTO usuarios (
         username, password, email, tipo, add_user, del_user, updated_user, add_proj, update_proj, status_proj, 
@@ -1293,12 +1816,20 @@ app.post('/api/user', verifyStaticToken, async (req, res) => {
     const { rows } = await pool.query(insertQuery, values);
 
     return res.status(201).json({ message: 'Usuário adicionado com sucesso.', user: rows[0] });
-  } catch (error) {
-    console.error('Erro ao adicionar usuário:', error);
-    return res.status(500).json({ message: 'Erro interno do servidor.' });
-  }
-});
+    */
+   // const novoUsuario = await Usuario.create({
+   //   username, password: hashedPassword, email, tipo
+  //  });
+  //  res.status(201).json(novoUsuario);
+   // 
+ // } catch (error) {
+//    console.error('Erro ao adicionar usuário:', error);
+ //   return res.status(500).json({ message: 'Erro interno do servidor.' });
+//  }
+//});
 
+
+/*
 // Rota para atualizar usuário
 app.put('/api/user/:username', verifyStaticToken, async (req, res) => {
   const { username } = req.params;
@@ -1419,6 +1950,85 @@ app.put('/api/user/:username', verifyStaticToken, async (req, res) => {
     return res.status(500).json({ message: 'Erro interno do servidor.' });
   }
 });
+*/
+// Rota para atualizar usuário
+app.put('/api/user/:username', verifyStaticToken, async (req, res) => {
+  const { username } = req.params;
+  const {
+    password,
+    email,
+    tipo,
+    add_user,
+    del_user,
+    updated_user,
+    add_proj,
+    update_proj,
+    status_proj,
+    change_pass,
+    rel_fechados,
+    rel_qtd,
+    rel_envio,
+    alerta_atraso,
+    alerta_atividade,
+    pipeline,
+    chart
+  } = req.body;
+
+  if (!email || !tipo) {
+    return res.status(400).json({ message: 'Email e tipo são obrigatórios.' });
+  }
+
+  try {
+    // Objeto para armazenar os campos a serem atualizados
+    const updatedFields = {};
+
+    // Atualiza a senha se fornecida
+    if (password) {
+      const hashedPassword = await bcrypt.hash(password, 10);
+      updatedFields.password = hashedPassword;
+    }
+
+    // Preenche os campos para atualização se fornecidos
+    if (email) updatedFields.email = email;
+    if (tipo) updatedFields.tipo = tipo;
+    if (add_user !== undefined) updatedFields.add_user = add_user;
+    if (del_user !== undefined) updatedFields.del_user = del_user;
+    if (updated_user !== undefined) updatedFields.updated_user = updated_user;
+    if (add_proj !== undefined) updatedFields.add_proj = add_proj;
+    if (update_proj !== undefined) updatedFields.update_proj = update_proj;
+    if (status_proj !== undefined) updatedFields.status_proj = status_proj;
+    if (change_pass !== undefined) updatedFields.change_pass = change_pass;
+    if (rel_fechados !== undefined) updatedFields.rel_fechados = rel_fechados;
+    if (rel_qtd !== undefined) updatedFields.rel_qtd = rel_qtd;
+    if (rel_envio !== undefined) updatedFields.rel_envio = rel_envio;
+    if (alerta_atraso !== undefined) updatedFields.alerta_atraso = alerta_atraso;
+    if (alerta_atividade !== undefined) updatedFields.alerta_atividade = alerta_atividade;
+    if (pipeline !== undefined) updatedFields.pipeline = pipeline;
+    if (chart !== undefined) updatedFields.chart = chart;
+
+    // Verifica se há campos para atualizar
+    if (Object.keys(updatedFields).length === 0) {
+      return res.status(400).json({ message: 'Nenhum dado para atualizar.' });
+    }
+
+    // Atualiza o usuário no banco de dados usando Sequelize
+    const [updated] = await Usuario.update(updatedFields, {
+      where: { username },
+      returning: true,
+    });
+
+    if (updated === 0) {
+      return res.status(404).json({ message: 'Usuário não encontrado.' });
+    }
+
+    const updatedUser = await Usuario.findOne({ where: { username } });
+
+    return res.status(200).json({ message: 'Usuário atualizado com sucesso.', user: updatedUser });
+  } catch (error) {
+    console.error('Erro ao atualizar usuário:', error);
+    return res.status(500).json({ message: 'Erro interno do servidor.' });
+  }
+});
 
 // rota para firewall (PENDENTE - NAO ESTA EM PRODUCAO )
 app.get('/api/firewall', (req, res) => {
@@ -1453,11 +2063,24 @@ app.get('/api/status/redis', async (req, res) => {
     res.status(500).send({ status: 'offline' });
   }
 });
-
+/*
 // -------------- Rota para status do banco de dados (METODO: GET)
 app.get('/api/status/bd', verifyStaticToken, async (req, res) => {
   try {
     await pool.query('SELECT now()');
+    res.status(200).send({ status: 'online' });
+  } catch (err) {
+    console.error('Erro ao verificar status do banco de dados:', err);
+    res.status(500).send({ status: 'offline' });
+  }
+});
+
+*/
+// -------------- Rota para status do banco de dados (METODO: GET)
+app.get('/api/status/bd', verifyStaticToken, async (req, res) => {
+  try {
+    // Verificar o status do banco de dados usando Sequelize
+    await sequelize.authenticate();
     res.status(200).send({ status: 'online' });
   } catch (err) {
     console.error('Erro ao verificar status do banco de dados:', err);
